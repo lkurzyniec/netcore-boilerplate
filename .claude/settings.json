@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/**)",
+      "Bash(cat *)",
+      "Bash(ls *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(echo *)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet --version)"
+    ]
+  }
+}
