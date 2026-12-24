@@ -3,12 +3,12 @@ name: Scanners
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths-ignore:
       - '**.md'
 
   pull_request:
-    branches: [master]
+    branches: [main]
     paths-ignore:
       - '**.md'
 
@@ -35,7 +35,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.x
+          dotnet-version: ${{ env.DOTNET_VERSION || vars.DOTNET_VERSION }}
 
       - name: Build
         run: dotnet build -c Release ./src/HappyCode.NetCoreBoilerplate.Api/HappyCode.NetCoreBoilerplate.Api.csproj
@@ -44,7 +44,7 @@ jobs:
         uses: aquasecurity/setup-trivy@v0.3.1
         with:
           cache: true
-          version: v0.76.1
+          version: v0.77.0
 
       - name: Run Trivy scanner (table)
         uses: aquasecurity/trivy-action@v0.36.0
@@ -55,7 +55,7 @@ jobs:
 
       - name: Run Trivy scanner (sarif)
         uses: aquasecurity/trivy-action@v0.36.0
-        continue-on-error: ${{ github.ref == 'refs/heads/master' }}
+        continue-on-error: ${{ github.ref == 'refs/heads/main' }}
         with:
           scan-type: fs
           trivy-config: trivy.yml
@@ -66,8 +66,8 @@ jobs:
           exit-code: 1
 
       - name: Upload Trivy scan results to GitHub Security
-        uses: github/codeql-action/upload-sarif@v4.39.6
-        if: ${{ github.ref == 'refs/heads/master' }}
+        uses: github/codeql-action/upload-sarif@v4.39.7
+        if: ${{ github.ref == 'refs/heads/main' }}
         with:
           sarif_file: trivy-results.sarif
           category: trivy-results
@@ -87,7 +87,7 @@ jobs:
         uses: aquasecurity/setup-trivy@v0.3.1
         with:
           cache: true
-          version: v0.76.1
+          version: v0.77.0
 
       - name: Run Trivy scanner (table)
         uses: aquasecurity/trivy-action@v0.36.0
@@ -98,7 +98,7 @@ jobs:
 
       - name: Run Trivy scanner (sarif)
         uses: aquasecurity/trivy-action@v0.36.0
-        continue-on-error: ${{ github.ref == 'refs/heads/master' }}
+        continue-on-error: ${{ github.ref == 'refs/heads/main' }}
         with:
           image-ref: lkurzyniec/netcore-boilerplate
           trivy-config: trivy.yml
@@ -109,7 +109,7 @@ jobs:
           exit-code: 1
 
       - name: Create issue
-        if: ${{ github.ref == 'refs/heads/master' }}
+        if: ${{ github.ref == 'refs/heads/main' }}
         run: |
           jq -r '.runs[].results[] | [.ruleId, .message.text] | @tsv' trivy-results.sarif |
           while read -r id msg; do
@@ -126,8 +126,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload Trivy scan results to GitHub Security
-        uses: github/codeql-action/upload-sarif@v4.39.6
-        if: ${{ github.ref == 'refs/heads/master' }}
+        uses: github/codeql-action/upload-sarif@v4.39.7
+        if: ${{ github.ref == 'refs/heads/main' }}
         with:
           sarif_file: trivy-results.sarif
           category: trivy-results

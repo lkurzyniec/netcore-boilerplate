@@ -3,12 +3,12 @@ name: Build and Test
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths-ignore:
       - '**.md'
 
   pull_request:
-    branches: [master]
+    branches: [main]
     paths-ignore:
       - '**.md'
 
@@ -34,7 +34,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.x
+          dotnet-version: ${{ env.DOTNET_VERSION || vars.DOTNET_VERSION }}
 
       - name: Build sln
         run: dotnet build ./HappyCode.NetCoreBoilerplate.slnx
@@ -53,7 +53,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.x
+          dotnet-version: ${{ env.DOTNET_VERSION || vars.DOTNET_VERSION }}
 
       - name: Collect code coverage
         run: |
@@ -83,7 +83,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.x
+          dotnet-version: ${{ env.DOTNET_VERSION || vars.DOTNET_VERSION }}
 
       - name: Collect code coverage
         run: |

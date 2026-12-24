@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS base
 WORKDIR /app
 EXPOSE 8080
 
@@ -22,7 +22,7 @@ RUN apk add --no-cache \
 
 # --------------
 
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS restore
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS restore
 ARG TARGETARCH
 WORKDIR /work
 
@@ -55,7 +55,7 @@ RUN --mount=type=cache,id=nuget,target=/root/.nuget/packages \
 FROM base AS final
 COPY --from=publish --chown=$APP_UID:$APP_UID /app .
 
-ARG VERSION=5.0.0
+ARG VERSION=6.0.0
 ARG SHA=none
 
 ENV HC_SHA=${SHA}
