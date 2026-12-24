@@ -3,12 +3,12 @@ name: Scanners
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths-ignore:
       - '**.md'
 
   pull_request:
-    branches: [master]
+    branches: [main]
     paths-ignore:
       - '**.md'
 
@@ -55,7 +55,7 @@ jobs:
 
       - name: Run Trivy scanner (sarif)
         uses: aquasecurity/trivy-action@v0.36.0
-        continue-on-error: ${{ github.ref == 'refs/heads/master' }}
+        continue-on-error: ${{ github.ref == 'refs/heads/main' }}
         with:
           scan-type: fs
           trivy-config: trivy.yml
@@ -67,7 +67,7 @@ jobs:
 
       - name: Upload Trivy scan results to GitHub Security
         uses: github/codeql-action/upload-sarif@v4.39.6
-        if: ${{ github.ref == 'refs/heads/master' }}
+        if: ${{ github.ref == 'refs/heads/main' }}
         with:
           sarif_file: trivy-results.sarif
           category: trivy-results
@@ -98,7 +98,7 @@ jobs:
 
       - name: Run Trivy scanner (sarif)
         uses: aquasecurity/trivy-action@v0.36.0
-        continue-on-error: ${{ github.ref == 'refs/heads/master' }}
+        continue-on-error: ${{ github.ref == 'refs/heads/main' }}
         with:
           image-ref: lkurzyniec/netcore-boilerplate
           trivy-config: trivy.yml
@@ -109,7 +109,7 @@ jobs:
           exit-code: 1
 
       - name: Create issue
-        if: ${{ github.ref == 'refs/heads/master' }}
+        if: ${{ github.ref == 'refs/heads/main' }}
         run: |
           jq -r '.runs[].results[] | [.ruleId, .message.text] | @tsv' trivy-results.sarif |
           while read -r id msg; do
@@ -127,7 +127,7 @@ jobs:
 
       - name: Upload Trivy scan results to GitHub Security
         uses: github/codeql-action/upload-sarif@v4.39.6
-        if: ${{ github.ref == 'refs/heads/master' }}
+        if: ${{ github.ref == 'refs/heads/main' }}
         with:
           sarif_file: trivy-results.sarif
           category: trivy-results
