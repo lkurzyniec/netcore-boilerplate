@@ -18,6 +18,7 @@ on:
     - cron: '0 6 * * Sun'
 
 env:
+  DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
 jobs:
@@ -35,7 +36,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.x
+          dotnet-version: ${{ env.DOTNET_VERSION || vars.DOTNET_VERSION }}
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4.39.6

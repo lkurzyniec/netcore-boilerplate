@@ -7,8 +7,8 @@
       "environmentVariables": {
         "ASPNETCORE_URLS": "http://localhost:5000",
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "HC_SHA": "49e2cac0ab144f2d0b27fa72fd19d1ba9727ea25",
-        "HC_VERSION": "5.0.0"
+        "HC_SHA": "c855d329e59447dd30710442c58a07519cb68f6c",
+        "HC_VERSION": "6.0.0"
       }
     }
   }
